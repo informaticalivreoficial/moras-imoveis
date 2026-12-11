@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Config;
+use App\Models\Menu;
+use App\Models\Post;
+use App\Models\Property;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\URL;
-use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,34 +27,40 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //URL::forceScheme('https');
-
         Schema::defaultStringLength(191);
         Blade::aliasComponent('admin.components.message', 'message');
-
-        //Menu
-        $Links = \App\Models\Menu::whereNull('id_pai')->orderby('created_at', 'DESC')
-                        ->available()
-                        ->get();        
-        View()->share('Links', $Links);
-
-        $configuracoes = \App\Models\Config::first(); 
-        View()->share('configuracoes', $configuracoes);
-
-        $postsfooter = \App\Models\Post::orderBy('created_at', 'DESC')
-                            ->where('type', 'artigo')
-                            ->orWhere('type', 'noticia')
-                            ->postson()
-                            ->limit(3)
-                            ->get();
-        View()->share('postsfooter', $postsfooter);
-
-        $lancamentos = \App\Models\Property::where('highlight', 1)
-                        ->available()
-                        ->get();
-        View()->share('lancamentoMenu', $lancamentos);
-
         Paginator::useBootstrap();
-        
+
+        /*
+         * Dados globais das views (menu, configurações, posts do rodapé e lançamentos).
+         *
+         * Eles são carregados de forma preguiçosa, apenas quando uma view é renderizada.
+         * Consultar o banco diretamente no boot() quebrava comandos de console que rodam
+         * sem acesso ao banco — como o `php artisan config:cache` executado durante o build
+         * no Coolify (Railpack), que falhava com "getaddrinfo ... failed".
+         */
+        View::composer('*', function ($view) {
+            static $shared = null;
+
+            if ($shared === null) {
+                $shared = [
+                    'Links' => Menu::whereNull('id_pai')
+                        ->orderBy('created_at', 'DESC')
+                        ->available()
+                        ->get(),
+                    'configuracoes' => Config::first(),
+                    'postsfooter' => Post::where('type', 'artigo')
+                        ->orWhere('type', 'noticia')
+                        ->postson()
+                        ->limit(3)
+                        ->get(),
+                    'lancamentoMenu' => Property::where('highlight', 1)
+                        ->available()
+                        ->get(),
+                ];
+            }
+
+            $view->with($shared);
+        });
     }
 }
