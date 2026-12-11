@@ -9,7 +9,6 @@
 namespace App\Support;
 
 use CoffeeCode\Optimizer\Optimizer;
-//use App\Models\Configuracoes;
 
 class Seo
 {
@@ -17,9 +16,6 @@ class Seo
 
     public function __construct()
     {
-        //chama as configuracoes do site
-        //$Configuracoes = Configuracoes::where('id', '1')->first();
-
         $this->optimizer = new Optimizer();
         $this->optimizer->openGraph(
             env('APP_NAME') ?? 'Imóveis em Ubatuba',
