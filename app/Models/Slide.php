@@ -46,7 +46,7 @@ class Slide extends Model
      */
     public function getimagem()
     {
-        if (empty($this->image) || ! Storage::disk('r2')->exists($this->image)) {
+        if (empty($this->image) || ! \App\Support\Storage::exists($this->image)) {
             return asset('theme/images/image.jpg');
         }
 

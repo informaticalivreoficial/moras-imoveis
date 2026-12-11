@@ -76,7 +76,7 @@ class Portal extends Model
      */
     public function getUrlLogomarcaAttribute()
     {
-        if (empty($this->logomarca) || ! Storage::disk()->exists($this->logomarca)) {
+        if (empty($this->logomarca) || ! \App\Support\Storage::exists($this->logomarca)) {
             return url(asset('backend/assets/images/image.jpg'));
         }
 

@@ -65,7 +65,7 @@ class Config extends Model
      */
     public function getmetaimg()
     {
-        if (empty($this->metaimg) || ! Storage::disk()->exists($this->metaimg)) {
+        if (empty($this->metaimg) || ! \App\Support\Storage::exists($this->metaimg)) {
             return url(asset('theme/images/image.jpg'));
         }
 
@@ -74,7 +74,7 @@ class Config extends Model
 
     public function getlogo()
     {
-        if (empty($this->logo) || ! Storage::disk()->exists($this->logo)) {
+        if (empty($this->logo) || ! \App\Support\Storage::exists($this->logo)) {
             return url(asset('theme/images/image.jpg'));
         }
 
@@ -83,7 +83,7 @@ class Config extends Model
 
     public function getlogoadmin()
     {
-        if (empty($this->logo_admin) || ! Storage::disk()->exists($this->logo_admin)) {
+        if (empty($this->logo_admin) || ! \App\Support\Storage::exists($this->logo_admin)) {
             return url(asset('theme/images/image.jpg'));
         }
 
@@ -92,7 +92,7 @@ class Config extends Model
 
     public function getfaveicon()
     {
-        if (empty($this->favicon) || ! Storage::disk()->exists($this->favicon)) {
+        if (empty($this->favicon) || ! \App\Support\Storage::exists($this->favicon)) {
             return url(asset('theme/images/image.jpg'));
         }
 
@@ -101,7 +101,7 @@ class Config extends Model
 
     public function getwatermark()
     {
-        if (empty($this->watermark) || ! Storage::disk()->exists($this->watermark)) {
+        if (empty($this->watermark) || ! \App\Support\Storage::exists($this->watermark)) {
             return url(asset('theme/images/image.jpg'));
         }
 
@@ -110,7 +110,7 @@ class Config extends Model
 
     public function getheadersite()
     {
-        if (empty($this->imgheader) || ! Storage::disk()->exists($this->imgheader)) {
+        if (empty($this->imgheader) || ! \App\Support\Storage::exists($this->imgheader)) {
             return url(asset('theme/images/image.jpg'));
         }
 

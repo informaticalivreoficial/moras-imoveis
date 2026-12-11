@@ -76,18 +76,18 @@ class ImageService
         // Disco padrão do sistema (Cloudflare R2)
         $disk = Storage::disk('r2');
 
-        // Se o arquivo não existe no R2
-        if (! $disk->exists($path)) {
-            return asset('theme/images/image.jpg');
-        }
-
         $cachePath = public_path('storage/cache');
         $filename = md5($path.$width.$height).'.webp';
         $cachedFile = $cachePath.'/'.$filename;
 
-        // ✅ retorna o cache local se já existir
+        // ✅ retorna o cache local se já existir (sem consultar o R2)
         if (file_exists($cachedFile)) {
             return asset('storage/cache/'.$filename);
+        }
+
+        // Se o arquivo não existe no R2
+        if (! \App\Support\Storage::exists($path)) {
+            return asset('theme/images/image.jpg');
         }
 
         if (! is_dir($cachePath)) {

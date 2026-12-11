@@ -154,7 +154,7 @@ class Property extends Model
         $cover = $images->where('cover', 1)->first(['path'])
             ?? $images->first(['path']);
 
-        if (empty($cover['path']) || ! Storage::disk()->exists($cover['path'])) {
+        if (empty($cover['path']) || ! \App\Support\Storage::exists($cover['path'])) {
             return asset('theme/images/image.jpg');
         }
 

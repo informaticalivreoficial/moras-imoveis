@@ -41,7 +41,7 @@ class Template extends Model
      */
     public function getimagem()
     {
-        if (empty($this->image) || ! Storage::disk()->exists($this->image)) {
+        if (empty($this->image) || ! \App\Support\Storage::exists($this->image)) {
             return url(asset('backend/assets/images/image.jpg'));
         }
 
