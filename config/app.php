@@ -58,7 +58,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => \App\Support\Env::bool('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------

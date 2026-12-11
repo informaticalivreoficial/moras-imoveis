@@ -168,7 +168,7 @@ return [
     |
     */
 
-    'secure' => env('SESSION_SECURE_COOKIE'),
+    'secure' => \App\Support\Env::bool('SESSION_SECURE_COOKIE'),
 
     /*
     |--------------------------------------------------------------------------
