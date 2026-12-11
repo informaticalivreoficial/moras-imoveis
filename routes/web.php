@@ -34,6 +34,8 @@ use App\Livewire\Dashboard\Slides\SlideForm;
 use App\Livewire\Dashboard\Slides\Slides;
 
 
+Route::get('/up', fn () => response('ok', 200))->name('health');
+
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
     //Institucional
     Route::get('/', [WebController::class, 'home'])->name('home');
