@@ -9,6 +9,7 @@ use App\Models\Property;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -30,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         Blade::aliasComponent('admin.components.message', 'message');
         Paginator::useBootstrap();
+
+        // Em produção o site fica atrás de proxy (Traefik/Cloudflare). Forçar
+        // HTTPS garante que asset()/url() não gerem links http:// (mixed content).
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
 
         /*
          * Dados globais das views (menu, configurações, posts do rodapé e lançamentos).
